@@ -81,6 +81,10 @@ def multiply(a, b):
 def divide(a, b):
     """Return the quotient of two numbers.
 
+    The calculation uses Decimal, built from the text of each number,
+    so decimal values are divided exactly (for example, 0.3 / 0.1 is
+    3). The result is returned as a float.
+
     Args:
         a: The numerator.
         b: The denominator.
@@ -89,7 +93,7 @@ def divide(a, b):
         The result of a divided by b.
 
     Raises:
-        ZeroDivisionError: If b is zero.
+        ZeroDivisionError: If b is zero (including 0 / 0).
         OverflowError: If the result is infinite.
     """
     try:
@@ -102,6 +106,9 @@ def divide(a, b):
 def power(a, b):
     """Return a number raised to a power.
 
+    The calculation uses Decimal, built from the text of each number.
+    The result is returned as a float. 0 raised to 0 is 1.
+
     Args:
         a: The base.
         b: The exponent.
@@ -112,7 +119,7 @@ def power(a, b):
     Raises:
         ZeroDivisionError: If a is zero and b is negative.
         OverflowError: If the result is too large or infinite.
-        ValueError: If the result is a complex number.
+        ValueError: If the result is not a real number.
     """
     if a == b == 0:
         return 1
