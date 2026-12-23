@@ -100,8 +100,8 @@ def run_operation(operation):
         operation: A dictionary with the data of one operation, from
             OPERATIONS (function, prompts and symbol).
     """
-    a = read_number(operation['prompt_a'])
-    b = read_number(operation['prompt_b'])
+    a, raw_a = read_number(operation['prompt_a'])
+    b, raw_b = read_number(operation['prompt_b'])
     try:
         result = operation['func'](a, b)
     except OverflowError:
@@ -111,8 +111,8 @@ def run_operation(operation):
     except ValueError:
         print(colorize('ERRO: Resultado não é real.', 'red'))
     else:
-        print(colorize(format_expression(a, operation['symbol'], b, result), 'green'))
-        save_entry(a, operation['symbol'], b, result)
+        print(colorize(format_expression(raw_a, operation['symbol'], raw_b, result), 'green'))
+        save_entry(raw_a, operation['symbol'], raw_b, result)
 
 
 def handle_choice(option):
