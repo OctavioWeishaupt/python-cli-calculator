@@ -2,6 +2,7 @@
 
 
 from math import isfinite
+from decimal import Decimal
 
 
 def _validate_result(num):
@@ -26,51 +27,54 @@ def _validate_result(num):
 def add(a, b):
     """Return the sum of two numbers.
 
+    The calculation uses Decimal, built from the text of each number,
+    so decimal values are added exactly (for example, 0.1 + 0.2 is
+    0.3). The result is returned as a float.
+
     Args:
-        a: The first number.
-        b: The second number.
+        a: First number.
+        b: Second number.
 
     Returns:
-        The sum of a and b.
-
-    Raises:
-        OverflowError: If the result is infinite.
+        The sum as a float.
     """
-    result = a + b
+    result = float(Decimal(f"{a}") + Decimal(f"{b}"))
     return _validate_result(result)
 
 
 def subtract(a, b):
     """Return the difference between two numbers.
 
+    The calculation uses Decimal, built from the text of each number,
+    so decimal values are subtracted exactly. The result is returned
+    as a float.
+
     Args:
-        a: The number to subtract from.
-        b: The number to subtract.
+        a: Number to subtract from.
+        b: Number to subtract.
 
     Returns:
-        The result of a minus b.
-
-    Raises:
-        OverflowError: If the result is infinite.
+        The difference as a float.
     """
-    result = a - b
+    result = float(Decimal(f"{a}") - Decimal(f"{b}"))
     return _validate_result(result)
 
 
 def multiply(a, b):
     """Return the product of two numbers.
 
+    The calculation uses Decimal, built from the text of each number,
+    so decimal values are multiplied exactly (for example, 0.1 * 3 is
+    0.3). The result is returned as a float.
+
     Args:
-        a: The first number.
-        b: The second number.
+        a: First number.
+        b: Second number.
 
     Returns:
-        The product of a and b.
-
-    Raises:
-        OverflowError: If the result is infinite.
+        The product as a float.
     """
-    result = a * b
+    result = float(Decimal(f"{a}") * Decimal(f"{b}"))
     return _validate_result(result)
 
 
