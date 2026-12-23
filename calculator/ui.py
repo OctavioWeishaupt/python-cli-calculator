@@ -46,6 +46,23 @@ def format_number(num):
         txt_num = f'{num:.6f}'
         return txt_num.rstrip('0').rstrip('.')
 
+def format_result(num):
+    """Format a calculation result for display in the terminal.
+
+    Results that are very large or very small are shown in scientific
+    notation (for example, 1e+20 or 1e-07). All other results use the
+    regular formatting from format_number.
+
+    Args:
+        num: The result to format.
+
+    Returns:
+        The formatted result as a string.
+    """
+    if abs(num) >= 1e15 or abs(num) < 1e-6 and abs(num) != 0:
+        return f"{num:g}"
+    return format_number(num)
+
 
 def format_expression(num1, symbol, num2, result):
     """Build the text of a calculation, such as '2 + 3 = 5'.
@@ -60,7 +77,7 @@ def format_expression(num1, symbol, num2, result):
         The calculation as text, with the three numbers formatted
         by format_number.
     """
-    return f'{format_number(num1)} {symbol} {format_number(num2)} = {format_number(result)}'
+    return f'{format_number(num1)} {symbol} {format_number(num2)} = {format_result(result)}'
 
 
 def colorize(text, color):
