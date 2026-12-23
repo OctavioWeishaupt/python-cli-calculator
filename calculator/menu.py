@@ -111,8 +111,8 @@ def run_operation(operation):
     except ValueError:
         print(colorize('ERRO: Resultado não é real.', 'red'))
     else:
-        print(colorize(format_expression(a, operation['symbol'], b, result), 'green'))
-        save_entry(a, operation['symbol'], b, result)
+        print(colorize(format_expression(raw_a, operation['symbol'], raw_b, result), 'green'))
+        save_entry(raw_a, operation['symbol'], raw_b, result)
 
 
 def handle_choice(option):

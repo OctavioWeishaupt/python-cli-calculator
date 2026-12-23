@@ -6,14 +6,15 @@ HISTORY_FILE = 'history.txt'
 def save_entry(num1, symbol, num2, result):
     """Append one calculation to the history file.
 
-    The numbers are saved raw (not formatted), separated by ';',
-    one calculation per line. The file is created if it does not exist.
+    The operands are saved exactly as the user typed them and the
+    result as a number, separated by ';', one calculation per line.
+    The file is created if it does not exist.
 
     Args:
-        num1: First operand.
+        num1: First operand, as typed by the user.
         symbol: Operation symbol (e.g. '+', '**').
-        num2: Second operand.
-        result: Result of the operation.
+        num2: Second operand, as typed by the user.
+        result: Result of the operation, as a float.
     """
     line = f'{num1};{symbol};{num2};{result}\n'
     with open(HISTORY_FILE, 'a', encoding='utf-8') as file:
@@ -61,7 +62,7 @@ def _parse_line(line):
 
     Returns:
         A dict with the keys 'num1', 'symbol', 'num2' and 'result'.
-        The three numeric values are floats.
+        The operands are kept as text and the result is a float.
 
     Raises:
         ValueError: If the line does not have exactly four fields or
@@ -70,9 +71,15 @@ def _parse_line(line):
     parts = line.strip().split(';')
     if len(parts) != 4:
         raise ValueError
+
+    # Convert only to check that the operands are valid numbers
+    # (a comma is accepted); the text is kept as typed.
+    float(parts[0].replace(",", "."))
+    float(parts[2].replace(",", "."))
+
     return {
-        'num1': float(parts[0]),
+        'num1': parts[0],
         'symbol': parts[1],
-        'num2': float(parts[2]),
+        'num2': parts[2],
         'result': float(parts[3])
     }

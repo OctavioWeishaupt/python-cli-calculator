@@ -59,7 +59,7 @@ def format_result(num):
     Returns:
         The formatted result as a string.
     """
-    if abs(num) >= 1e15 or abs(num) < 1e-6 and abs(num) != 0:
+    if abs(num) >= 1e15 or (abs(num) < 1e-6 and abs(num) != 0):
         return f"{num:g}"
     return format_number(num)
 
@@ -67,17 +67,20 @@ def format_result(num):
 def format_expression(num1, symbol, num2, result):
     """Build the text of a calculation, such as '2 + 3 = 5'.
 
+    The operands are shown exactly as the user typed them. The result
+    is formatted with format_result, so very large or very small
+    values use scientific notation.
+
     Args:
-        num1: The first number of the operation.
-        symbol: The operation symbol (for example, '+').
-        num2: The second number of the operation.
-        result: The result of the operation.
+        num1: First operand, as typed by the user.
+        symbol: Operation symbol (e.g. '+', '**').
+        num2: Second operand, as typed by the user.
+        result: Result of the operation, as a float.
 
     Returns:
-        The calculation as text, with the three numbers formatted
-        by format_number.
+        The text of the calculation.
     """
-    return f'{format_number(num1)} {symbol} {format_number(num2)} = {format_result(result)}'
+    return f'{num1} {symbol} {num2} = {format_result(result)}'
 
 
 def colorize(text, color):
