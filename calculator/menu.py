@@ -100,8 +100,8 @@ def run_operation(operation):
         operation: A dictionary with the data of one operation, from
             OPERATIONS (function, prompts and symbol).
     """
-    a = read_number(operation['prompt_a'])
-    b = read_number(operation['prompt_b'])
+    a, raw_a = read_number(operation['prompt_a'])
+    b, raw_b = read_number(operation['prompt_b'])
     try:
         result = operation['func'](a, b)
     except OverflowError:
