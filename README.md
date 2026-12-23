@@ -18,6 +18,9 @@ decisions.
   power.
 - Input validation: the program asks again until a valid number is
   typed. Both `3.5` and `3,5` are accepted as decimals.
+- Calculations use `Decimal`, so decimal results are exact
+  (`0.1 + 0.2` gives `0.3`).
+- Very large and very small results are shown in scientific notation.
 - Clear errors for division by zero, results too large to represent and
   non-real results.
 - Persistent history saved in a text file.
@@ -96,9 +99,14 @@ python-cli-calculator/
   input validation in `inputs.py`, display in `ui.py` and storage in
   `history.py`. Functions that build data or text return it, and the
   caller decides when to print.
-- **Raw numbers are stored, formatting happens on display.** The history
-  file keeps full precision; `format_number` rounds to 6 decimal places
-  only when showing a value.
+- **Exact arithmetic, bounded display.** Operations convert the typed
+  values to `Decimal` (from text, never from a float) and return a
+  float. `format_number` shows at most 6 decimals and 15 significant
+  digits, the range where a float is reliable. Results of `1e15` or
+  more, or below `1e-6`, use scientific notation.
+- **Operands are stored as typed.** The history keeps each operand
+  exactly as the user entered it (`3,5` stays `3,5`), and the result as
+  a float.
 - **The file is the single source of truth.** There is no in-memory
   copy of the history: each read parses `history.txt`, so there is
   nothing to keep in sync.
@@ -111,11 +119,12 @@ python-cli-calculator/
 
 ### History file format
 
-One calculation per line, fields separated by `;`:
+One calculation per line, fields separated by `;`. Operands are saved as
+typed, the result as a float:
 
 ```
-3.5;+;2.0;5.5
-10.0;/;4.0;2.5
+3,5;+;2;5.5
+10;/;4;2.5
 ```
 
 ## Testing
@@ -126,11 +135,8 @@ project yet.
 
 ## Known limitations and next steps
 
-- Very large and very small results are shown in plain notation instead
-  of scientific notation ([#1](../../issues/1)). Values below `5e-7`
-  are displayed as `0` because of the 6-decimal rounding.
-- Per-operation error messages cannot be customized yet
-  ([#2](../../issues/2)).
+- Results are stored as floats, so they are reliable up to about 15
+  significant digits.
 - If the last line of `history.txt` is edited by hand and loses its
   trailing newline, the next saved calculation is glued to it and
   ignored on read.
