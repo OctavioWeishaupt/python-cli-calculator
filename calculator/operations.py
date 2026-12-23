@@ -2,7 +2,7 @@
 
 
 from math import isfinite
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation, Overflow
 
 
 def _validate_result(num):
@@ -92,7 +92,10 @@ def divide(a, b):
         ZeroDivisionError: If b is zero.
         OverflowError: If the result is infinite.
     """
-    result = a / b
+    try:
+        result = float(Decimal(f"{a}") / Decimal(f"{b}"))
+    except InvalidOperation:
+        raise ZeroDivisionError
     return _validate_result(result)
 
 
@@ -111,5 +114,14 @@ def power(a, b):
         OverflowError: If the result is too large or infinite.
         ValueError: If the result is a complex number.
     """
-    result = a ** b
+    if a == b == 0:
+        return 1
+    if a == 0 and b < 0:
+        raise ZeroDivisionError
+    try:
+        result = float(Decimal(f"{a}") ** Decimal(f"{b}"))
+    except InvalidOperation:
+        raise ValueError
+    except Overflow:
+        raise OverflowError
     return _validate_result(result)
