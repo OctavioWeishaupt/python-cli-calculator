@@ -29,9 +29,11 @@ def title(txt):
 def format_number(num):
     """Format a number for display in the terminal.
 
-    Rounds to 6 decimal places and removes trailing zeros. Whole numbers
-    are shown without a decimal point, and tiny values that round to zero
-    are shown as 0 (never -0).
+    Shows at most 6 decimal places and at most 15 significant digits,
+    which is all the precision a float can hold, so large numbers do
+    not show wrong digits at the end. Trailing zeros are removed, whole
+    numbers are shown without a decimal point, and tiny values that
+    round to zero are shown as 0 (never -0).
 
     Args:
         num: The number to format.
@@ -39,11 +41,17 @@ def format_number(num):
     Returns:
         The formatted number as a string.
     """
+
+    decimals = 15 - len(str(int(abs(num))))
+    if decimals > 6:
+        decimals = 6
+    elif decimals < 0:
+        decimals = 0
     num = round(num, 6)
     if num.is_integer():
         return str(int(num))
     else:
-        txt_num = f'{num:.6f}'
+        txt_num = f'{num:.{decimals}f}'
         return txt_num.rstrip('0').rstrip('.')
 
 def format_result(num):
